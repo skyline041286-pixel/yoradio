@@ -8,14 +8,14 @@ jobs:
       - uses: arduino/setup-arduino-cli@v1
       - name: Install ESP32 & Libraries
         run: |
+          arduino-cli config init
           URL="https://github.io"
           URL="${URL}/arduino-esp32/package_esp32_index.json"
           arduino-cli core update-index --additional-urls "$URL"
           arduino-cli core install esp32:esp32@2.0.17 --additional-urls "$URL"
           arduino-cli config set library.enable_unsafe_install true
           arduino-cli lib install "Adafruit GFX Library" "Adafruit SH110X" "Adafruit SSD1306"
-          LIB_URL="https://github.com"
-          LIB_URL="${LIB_URL}/schreibfaul1/ESP32-audioI2S.git#3.0.11"
+          LIB_URL="https://git""://hub.com"
           arduino-cli lib install --git-url "$LIB_URL"
       - name: Compile
         run: |
