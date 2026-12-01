@@ -1,3 +1,4 @@
+
 name: Build yoRadio
 on: [push, workflow_dispatch]
 jobs:
@@ -25,4 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: yoRadio-firmware
-          path: ./build/yoRadio.ino.merged.bin
+          path: ./build/*.bin
