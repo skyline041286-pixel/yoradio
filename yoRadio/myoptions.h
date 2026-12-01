@@ -12,10 +12,10 @@
 /* !!! Do not be alarmed, all right, the default values ​​are not included in this file !!! */
 
 #define L10N_LANGUAGE			RU
-#define DSP_MODEL			DSP_SH1106
+#define DSP_MODEL			DSP_SSD1306
 #define I2S_DOUT			26
 #define I2S_BCLK			27
-#define BTN_LEFT			12
+#define BTN_LEFT			4
 #define BTN_RIGHT			14
 #define ENC_BTNR			32
 #define ENC_BTNL			33
