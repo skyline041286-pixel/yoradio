@@ -1,4 +1,3 @@
-
 name: Build yoRadio
 on: [push, workflow_dispatch]
 jobs:
@@ -22,8 +21,11 @@ jobs:
       - name: Compile
         run: |
           arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs --build-path ./build ./yoRadio
+          MKSPIFFS=$(find ~/.arduino15 -name mkspiffs | head -n 1)
+          $MKSPIFFS -c ./yoRadio/data -b 4096 -p 256 -s 0x160000 ./build/spiffs.bin
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
         with:
           name: yoRadio-firmware
           path: ./build/*.bin
+
